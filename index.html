@@ -1,134 +1,201 @@
 
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOMEX | Mercado Digital</title>
+<title>GOMEX | Loja Online</title>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   font-family: Arial, sans-serif;
-  background: #f3f5f8;
-  color: #222;
+  background: #f4f5f7;
+  color: #171717;
 }
 
 header {
-  background: #0756bd;
+  background: #101010;
   color: white;
-  padding: 18px;
+  padding: 20px;
+  text-align: center;
 }
 
 .logo {
-  font-size: 32px;
+  font-size: 34px;
   font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: #f5a623;
 }
 
 header p {
-  margin-top: 5px;
+  color: #ccc;
+  margin-top: 6px;
+}
+
+nav {
+  background: #202020;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 14px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  background: linear-gradient(120deg, #171717, #414141);
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+button, .btn {
+  background: #f5a623;
+  color: #111;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+h2 {
+  margin-bottom: 18px;
 }
 
 .search {
   width: 100%;
-  padding: 13px;
-  margin-top: 15px;
-  border: none;
+  padding: 15px;
+  border: 1px solid #ccc;
   border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 16px;
 }
 
-nav {
-  background: white;
+.categories {
   display: flex;
-  justify-content: space-around;
-  padding: 15px 5px;
+  gap: 10px;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-nav a {
-  text-decoration: none;
-  color: #0756bd;
-  font-weight: bold;
-}
-
-main {
-  padding: 18px;
-}
-
-.banner {
-  background: #0756bd;
-  color: white;
-  padding: 30px 20px;
-  border-radius: 12px;
   margin-bottom: 25px;
 }
 
-.banner h1 {
-  margin-bottom: 10px;
-}
-
-h2 {
-  color: #0756bd;
-  margin: 25px 0 15px;
-}
-
-.categories, .products {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.item {
-  background: white;
-  padding: 18px 10px;
-  border-radius: 10px;
-  text-align: center;
-  box-shadow: 0 2px 7px #ddd;
-}
-
-.item button {
-  background: #0756bd;
+.categories button {
+  background: #222;
   color: white;
-  border: none;
-  padding: 11px;
-  border-radius: 7px;
-  margin-top: 10px;
+}
+
+.categories button.active {
+  background: #f5a623;
+  color: black;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.product img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.product-info {
+  padding: 15px;
+}
+
+.product-info h3 {
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #168443;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.product-info button {
   width: 100%;
 }
 
-.item p {
-  margin-top: 8px;
-}
-
-.join {
+.section {
   background: white;
-  padding: 20px;
+  padding: 25px;
+  margin-top: 25px;
   border-radius: 10px;
   text-align: center;
 }
 
-.join button {
-  background: #0756bd;
-  color: white;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  margin-top: 12px;
+.section p {
+  margin: 12px 0;
+  line-height: 1.6;
 }
 
 footer {
-  background: #101827;
+  background: #101010;
   color: white;
   text-align: center;
   padding: 25px;
-  margin-top: 30px;
+  margin-top: 35px;
+}
+
+footer p {
+  margin: 8px;
+  color: #ccc;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 15px;
+  background: #25d366;
+  color: white;
+  padding: 14px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
 }
 </style>
 </head>
@@ -136,108 +203,191 @@ footer {
 <body>
 
 <header>
-  <div class="logo">GOMEX</div>
-  <p>O teu mercado digital no Lubango!</p>
-  <input
-    class="search"
-    id="search"
-    placeholder="Pesquisar produtos..."
-    oninput="pesquisar()">
+  <div class="logo">GOME<span>X</span></div>
+  <p>O teu mercado digital no Lubango</p>
 </header>
 
 <nav>
   <a href="#inicio">Início</a>
-  <a href="#categorias">Categorias</a>
   <a href="#produtos">Produtos</a>
   <a href="#lojas">Lojas</a>
+  <a href="#contacto">Contacto</a>
 </nav>
 
-<main id="inicio">
-
-<section class="banner">
+<section class="hero" id="inicio">
   <h1>Bem-vindo à GOMEX!</h1>
-  <p>Compra, vende e divulga produtos no Lubango.</p>
+  <p>Descobre produtos, encontra lojas e compra facilmente.</p>
+  <a href="#produtos" class="btn">Explorar produtos</a>
 </section>
 
-<h2 id="categorias">Categorias</h2>
+<main class="container" id="produtos">
+
+<h2>Pesquisar produtos</h2>
+
+<input
+  class="search"
+  id="search"
+  type="search"
+  placeholder="O que procuras hoje?"
+  oninput="filterProducts()"
+>
+
+<h2>Categorias</h2>
 
 <div class="categories">
-  <div class="item">📱<p>Telemóveis</p></div>
-  <div class="item">👕<p>Roupas</p></div>
-  <div class="item">👟<p>Calçados</p></div>
-  <div class="item">💻<p>Eletrónicos</p></div>
-  <div class="item">⌚<p>Acessórios</p></div>
-  <div class="item">🏠<p>Casa</p></div>
+  <button class="active" onclick="setCategory('Todos',this)">Todos</button>
+  <button onclick="setCategory('Tecnologia',this)">Tecnologia</button>
+  <button onclick="setCategory('Moda',this)">Moda</button>
+  <button onclick="setCategory('Calçado',this)">Calçado</button>
+  <button onclick="setCategory('Casa',this)">Casa</button>
 </div>
 
-<h2 id="produtos">Produtos</h2>
+<h2>Produtos disponíveis</h2>
 
-<div class="products" id="lista">
+<div class="products" id="productList">
 
-  <div class="item">
+<div class="product" data-category="Tecnologia">
+  <img src="https://placehold.co/400x300?text=Telemovel" alt="Telemóvel">
+  <div class="product-info">
     <h3>Telemóvel</h3>
-    <p>Preço a consultar</p>
-    <button onclick="comprar('Telemóvel')">Comprar</button>
+    <p>Tecnologia</p>
+    <div class="price">120.000 Kz</div>
+    <button onclick="order('Telemóvel')">Comprar</button>
   </div>
+</div>
 
-  <div class="item">
-    <h3>Calçado</h3>
-    <p>Preço a consultar</p>
-    <button onclick="comprar('Calçado')">Comprar</button>
+<div class="product" data-category="Moda">
+  <img src="https://placehold.co/400x300?text=Roupa" alt="Roupa">
+  <div class="product-info">
+    <h3>Camisa</h3>
+    <p>Moda</p>
+    <div class="price">15.000 Kz</div>
+    <button onclick="order('Camisa')">Comprar</button>
   </div>
+</div>
 
-  <div class="item">
-    <h3>Roupa</h3>
-    <p>Preço a consultar</p>
-    <button onclick="comprar('Roupa')">Comprar</button>
+<div class="product" data-category="Calçado">
+  <img src="https://placehold.co/400x300?text=Tenis" alt="Ténis">
+  <div class="product-info">
+    <h3>Ténis</h3>
+    <p>Calçado</p>
+    <div class="price">35.000 Kz</div>
+    <button onclick="order('Ténis')">Comprar</button>
   </div>
+</div>
 
-  <div class="item">
-    <h3>Computador</h3>
-    <p>Preço a consultar</p>
-    <button onclick="comprar('Computador')">Comprar</button>
+<div class="product" data-category="Casa">
+  <img src="https://placehold.co/400x300?text=Casa" alt="Produtos para casa">
+  <div class="product-info">
+    <h3>Produtos para casa</h3>
+    <p>Casa</p>
+    <div class="price">25.000 Kz</div>
+    <button onclick="order('Produtos para casa')">Comprar</button>
   </div>
+</div>
 
 </div>
 
-<h2 id="lojas">Vende na GOMEX</h2>
+<p id="empty" style="display:none;margin-top:20px;">
+  Nenhum produto encontrado.
+</p>
 
-<div class="join">
-  <h3>Cria a tua loja!</h3>
-  <p>Divulga os teus produtos e encontra clientes.</p>
-  <p>Comissão inicial dos afiliados: 5%</p>
-  <button onclick="alert('Em breve: cadastro de lojas GOMEX!')">
-    Saber mais
-  </button>
-</div>
+<section class="section" id="lojas">
+  <h2>Vende na GOMEX</h2>
+  <p>Tens uma loja ou vendes produtos? Junta-te à nossa plataforma!</p>
+  <p>Comissão inicial: 5% por venda.</p>
+  <button onclick="registerStore()">Registar a minha loja</button>
+</section>
+
+<section class="section">
+  <h2>GOMEX em Angola</h2>
+  <p>O nosso lançamento começa no Lubango, com o objetivo de crescer para outras cidades de Angola.</p>
+</section>
+
+<section class="section" id="contacto">
+  <h2>Fala connosco</h2>
+  <p>Precisas de ajuda? Contacta a equipa GOMEX.</p>
+  <button onclick="contactUs()">Contactar pelo WhatsApp</button>
+</section>
 
 </main>
 
 <footer>
-  <h2 style="color:white">GOMEX</h2>
-  <p>O teu mercado digital.</p>
-  <p>Lubango - Angola 🇦🇴</p>
-  <p>© 2026 GOMEX</p>
+  <div class="logo">GOME<span>X</span></div>
+  <p>O teu mercado, num só lugar.</p>
+  <p>© 2026 GOMEX. Todos os direitos reservados.</p>
+  <p>Lubango - Angola</p>
 </footer>
 
+<a class="whatsapp" href="https://wa.me/244900000000">
+  WhatsApp
+</a>
+
 <script>
-function comprar(produto) {
-  alert("Selecionaste " + produto +
-  ". Em breve poderás contactar a loja!");
+
+// SUBSTITUI PELO TEU NÚMERO DE WHATSAPP
+const whatsapp = "244900000000";
+
+let category = "Todos";
+
+function setCategory(value, button) {
+  category = value;
+
+  document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+  filterProducts();
 }
 
-function pesquisar() {
-  const termo = document
-    .getElementById("search")
+function filterProducts() {
+  const search = document.getElementById("search")
     .value.toLowerCase();
 
-  document.querySelectorAll("#lista .item")
-    .forEach(item => {
-      item.style.display =
-        item.innerText.toLowerCase().includes(termo)
-        ? "block" : "none";
-    });
+  let visible = 0;
+
+  document.querySelectorAll(".product").forEach(product => {
+    const name = product.innerText.toLowerCase();
+    const cat = product.dataset.category;
+
+    const matchesSearch = name.includes(search);
+    const matchesCategory =
+      category === "Todos" || category === cat;
+
+    if (matchesSearch && matchesCategory) {
+      product.style.display = "block";
+      visible++;
+    } else {
+      product.style.display = "none";
+    }
+  });
+
+  document.getElementById("empty").style.display =
+    visible === 0 ? "block" : "none";
 }
+
+function order(product) {
+  const message = "Olá GOMEX! Tenho interesse em comprar: " + product;
+  window.open(
+    "https://wa.me/" + whatsapp + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function registerStore() {
+  const message = "Olá GOMEX! Quero registar a minha loja na plataforma.";
+  window.open(
+    "https://wa.me/" + whatsapp + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function contactUs() {
+  window.open("https://wa.me/" + whatsapp, "_blank");
+}
+
 </script>
 
 </body>
