@@ -1,1 +1,244 @@
 
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOMEX | Mercado Digital</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f8;
+  color: #222;
+}
+
+header {
+  background: #0756bd;
+  color: white;
+  padding: 18px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+header p {
+  margin-top: 5px;
+}
+
+.search {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+}
+
+nav {
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #0756bd;
+  font-weight: bold;
+}
+
+main {
+  padding: 18px;
+}
+
+.banner {
+  background: #0756bd;
+  color: white;
+  padding: 30px 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.banner h1 {
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #0756bd;
+  margin: 25px 0 15px;
+}
+
+.categories, .products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.item {
+  background: white;
+  padding: 18px 10px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 7px #ddd;
+}
+
+.item button {
+  background: #0756bd;
+  color: white;
+  border: none;
+  padding: 11px;
+  border-radius: 7px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.item p {
+  margin-top: 8px;
+}
+
+.join {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.join button {
+  background: #0756bd;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+footer {
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GOMEX</div>
+  <p>O teu mercado digital no Lubango!</p>
+  <input
+    class="search"
+    id="search"
+    placeholder="Pesquisar produtos..."
+    oninput="pesquisar()">
+</header>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#categorias">Categorias</a>
+  <a href="#produtos">Produtos</a>
+  <a href="#lojas">Lojas</a>
+</nav>
+
+<main id="inicio">
+
+<section class="banner">
+  <h1>Bem-vindo à GOMEX!</h1>
+  <p>Compra, vende e divulga produtos no Lubango.</p>
+</section>
+
+<h2 id="categorias">Categorias</h2>
+
+<div class="categories">
+  <div class="item">📱<p>Telemóveis</p></div>
+  <div class="item">👕<p>Roupas</p></div>
+  <div class="item">👟<p>Calçados</p></div>
+  <div class="item">💻<p>Eletrónicos</p></div>
+  <div class="item">⌚<p>Acessórios</p></div>
+  <div class="item">🏠<p>Casa</p></div>
+</div>
+
+<h2 id="produtos">Produtos</h2>
+
+<div class="products" id="lista">
+
+  <div class="item">
+    <h3>Telemóvel</h3>
+    <p>Preço a consultar</p>
+    <button onclick="comprar('Telemóvel')">Comprar</button>
+  </div>
+
+  <div class="item">
+    <h3>Calçado</h3>
+    <p>Preço a consultar</p>
+    <button onclick="comprar('Calçado')">Comprar</button>
+  </div>
+
+  <div class="item">
+    <h3>Roupa</h3>
+    <p>Preço a consultar</p>
+    <button onclick="comprar('Roupa')">Comprar</button>
+  </div>
+
+  <div class="item">
+    <h3>Computador</h3>
+    <p>Preço a consultar</p>
+    <button onclick="comprar('Computador')">Comprar</button>
+  </div>
+
+</div>
+
+<h2 id="lojas">Vende na GOMEX</h2>
+
+<div class="join">
+  <h3>Cria a tua loja!</h3>
+  <p>Divulga os teus produtos e encontra clientes.</p>
+  <p>Comissão inicial dos afiliados: 5%</p>
+  <button onclick="alert('Em breve: cadastro de lojas GOMEX!')">
+    Saber mais
+  </button>
+</div>
+
+</main>
+
+<footer>
+  <h2 style="color:white">GOMEX</h2>
+  <p>O teu mercado digital.</p>
+  <p>Lubango - Angola 🇦🇴</p>
+  <p>© 2026 GOMEX</p>
+</footer>
+
+<script>
+function comprar(produto) {
+  alert("Selecionaste " + produto +
+  ". Em breve poderás contactar a loja!");
+}
+
+function pesquisar() {
+  const termo = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll("#lista .item")
+    .forEach(item => {
+      item.style.display =
+        item.innerText.toLowerCase().includes(termo)
+        ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
